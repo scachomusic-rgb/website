@@ -631,7 +631,12 @@
     setText("catalogue", release.catalogue);
     setText("release-date", release.date);
     setText("release-label", release.label);
-    setText("release-description", release.description);
+    
+    // description with HTML links
+const releaseDescription = document.getElementById("release-description");
+releaseDescription.innerHTML = release.description || "";
+releaseDescription.hidden = !release.description;
+    
     setText("copyright", release.copyright);
     setText("phonogram", release.phonogram);
     setText("legal-catalogue", release.catalogue);
